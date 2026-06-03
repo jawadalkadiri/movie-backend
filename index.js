@@ -1,21 +1,23 @@
 const express = require('express');
+const cors = require ('cors');
 
 let app = express();
+app.use(cors());
 
 let port = 3000;
 
 app.get('/movies' , function(req,res){
     let array = [{
-        "title" : "first",
-        "rating" : 6,
-        "year" : 2001
+        "original_title" : "first",
+        "vote_average" : 6,
+        "release_date" : 2001
     },{
-        "title" : "second",
-        "rating" : 7,
-        "year" : 2007
-    },{"title" : "third",
-        "rating" : 8,
-        "year" : 2009}]
+        "original_title" : "second",
+        "vote_average" : 7,
+        "release_date" : 2007
+    },{"original_title" : "third",
+        "vote_average" : 8,
+        "release_date" : 2009}]
 
     res.json(array);
 })
