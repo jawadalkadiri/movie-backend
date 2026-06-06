@@ -1,32 +1,35 @@
 const express = require('express');
 const cors = require ('cors');
+const mongoose = require('mongoose');
+const Movie = require('./Movie.js');
+
+
+
 
 let app = express();
 app.use(cors());
 app.use(express.json())
 
+mongoose.connect('mongodb+srv://Jawad:Jawadkadery2.@cluster0.n8yhxce.mongodb.net/?appName=Cluster0')
+.then(()=>{console.log("Connect To MongoDb")
+})
+.catch((error)=>{
+    console.log("Error:" + error)
+})
+
 let port = 3000;
 
-let movies = [{
-            "original_title" : "first",
-            "vote_average" : 6,
-            "release_date" : 2001
-        },{
-            "original_title" : "second",
-            "vote_average" : 7,
-            "release_date" : 2007
-        },{"original_title" : "third",
-            "vote_average" : 8,
-            "release_date" : 2009}
-    ]
+
         
-app.get('/movies' , function(req,res){
+app.get('/movies' , async function(req,res){
+    const movies = await Movie.find();
     res.json(movies);
 })
 
-app.post('/movies',function(req,res){
-    movies.push(req.body);
-    console.log(req.body)
+app.post('/movies',async function(req,res){
+    const newMovie = new Movie(req.body);
+    await newMovie.save();
+    
     res.json("Movie Added");
 })
 
